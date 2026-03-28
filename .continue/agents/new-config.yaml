@@ -1,0 +1,38 @@
+# Configuration file for Continue.dev / Cline
+name: Colab Ollama Config Solo Qwen 3.5
+version: 1.0.0
+schema: v1
+
+models:
+  - name: "Qwen 3.5"
+    provider: "ollama"
+    model: "qwen3.5"
+    apiBase: "https://intensional-elizebeth-nonsequentially.ngrok-free.dev"
+    useToolCalling: true # Wajib TRUE agar MCP bisa bekerja
+
+# Kumpulan Senjata MCP
+mcpServers:
+  # 1. Memory (Mengingat preferensi Anda)
+  - name: memory
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-memory"]
+    
+  # 2. Filesystem (Akses spesifik ke folder proyek Windows Anda)
+  - name: filesystem
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-filesystem", "D:/App Keuangan"]
+    
+  # 3. Fetch (Membaca web/API)
+  - name: fetch
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-fetch"]
+    
+  # 4. GitHub (Manajemen Repository)
+  - name: github
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-github"]
+    
+  # 5. Brave Search (Pencarian internet)
+  - name: brave-search
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-brave-search"]

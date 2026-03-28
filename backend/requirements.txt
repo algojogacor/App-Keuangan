@@ -1,0 +1,35 @@
+# ─── Web Framework ───────────────────────────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+uvloop==0.21.0          # faster async event loop (Linux/Mac only; ignored on Windows)
+
+# ─── Database ─────────────────────────────────────────────────────────────────
+motor==3.6.0             # async MongoDB driver
+pymongo==4.10.1          # required by motor
+
+# ─── Auth & Security ──────────────────────────────────────────────────────────
+python-jose[cryptography]==3.3.0   # JWT decode — compatible with NextAuth HS256
+bcrypt==4.2.1                      # password hashing
+passlib[bcrypt]==1.7.4
+webauthn==2.2.0                    # WebAuthn server-side verification
+
+# ─── HTTP Client ──────────────────────────────────────────────────────────────
+httpx==0.27.2            # async HTTP — for Frankfurter API
+
+# ─── Validation & Config ──────────────────────────────────────────────────────
+pydantic==2.10.3
+pydantic-settings==2.7.0
+
+# ─── Rate Limiting ────────────────────────────────────────────────────────────
+slowapi==0.1.9
+
+# ─── OCR (loaded lazily — see §10 of ARCHITECTURE.md) ────────────────────────
+paddlepaddle==2.6.2      # CPU-only; do NOT install paddlepaddle-gpu
+paddleocr==2.9.1
+# OpenCV — required by PaddleOCR
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+
+# ─── Utils ───────────────────────────────────────────────────────────────────
+python-multipart==0.0.20 # file upload support
+python-dotenv==1.0.1
